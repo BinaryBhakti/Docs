@@ -1,0 +1,127 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`emit > emitLlmsFullTxt concatenates all doc bodies with section markers 1`] = `
+"# Acme Docs — full
+
+---
+# Quickstart
+url: https://docs.acme.example/quickstart
+kind: guide
+stability: stable
+audience: developer, integrator
+summary: Get up and running with the Acme API in under five minutes using a single token and one HTTP request.
+
+Quickstart
+
+Welcome to Acme. This guide walks you through the smallest possible integration: minting a token, making one authenticated request, and reading the response.
+
+1. Create a token
+
+Sign in to the Acme dashboard and visit Settings → API Tokens. Click New Token, give it a memorable name, and copy the value somewhere safe. Tokens are shown only once.
+
+2. Make your first request
+
+Acme follows REST conventions. Every request is authenticated via a bearer token in the Authorization header.
+
+curl https://api.acme.example/v1/ping \\
+  -H "Authorization: Bearer $ACME_TOKEN"
+
+A successful response returns HTTP 200 with a tiny JSON payload describing your account and the current API region.
+
+3. Next steps
+
+Once you have a working request, explore the reference docs for endpoints you care about, set up OAuth if you plan to act on behalf of users, and wire up webhooks to receive event notifications. Everything else in Acme builds on the primitives you just used.
+
+---
+# Refresh OAuth Token
+url: https://docs.acme.example/reference/oauth
+kind: reference
+stability: stable
+audience: developer, integrator
+summary: Exchange a refresh token for a new access token when the current one is near or past its expiry window.
+
+POST /oauth/token (refresh)
+
+Refresh an expired or near-expired OAuth access token without prompting the user again.
+
+Request
+
+POST /oauth/token HTTP/1.1
+Host: api.acme.example
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=refresh_token
+&refresh_token=<your-refresh-token>
+&client_id=<your-client-id>
+&client_secret=<your-client-secret>
+
+Parameters
+
+Name
+
+Type
+
+Required
+
+Description
+
+grant_type
+
+string
+
+yes
+
+Must be refresh_token.
+
+refresh_token
+
+string
+
+yes
+
+The refresh token issued alongside the original access token.
+
+client_id
+
+string
+
+yes
+
+Your OAuth client identifier.
+
+client_secret
+
+string
+
+yes
+
+Your OAuth client secret.
+
+Response
+
+{
+  "access_token": "acme_at_…",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "acme_rt_…"
+}
+
+Access tokens are valid for one hour. Always store the most recent refresh_token in the response — older refresh tokens are revoked on use.
+
+Errors
+
+400 invalid_grant — the refresh token is unknown, expired, or has already been used.
+"
+`;
+
+exports[`emit > emitLlmsTxt produces a stable index format 1`] = `
+"# Acme Docs
+
+> Index of documentation pages, machine-readable for LLMs.
+
+## Docs
+
+- [Quickstart](https://docs.acme.example/quickstart): Get up and running with the Acme API in under five minutes using a single token and one HTTP request.
+- [Refresh OAuth Token](https://docs.acme.example/reference/oauth): Exchange a refresh token for a new access token when the current one is near or past its expiry window.
+"
+`;
