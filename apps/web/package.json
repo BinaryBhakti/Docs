@@ -4,16 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "build-docs": "node scripts/build-docs.mjs",
+    "dev": "pnpm build-docs && next dev",
+    "build": "pnpm build-docs && next build",
     "start": "next start"
   },
   "dependencies": {
+    "@docs/core": "workspace:*",
+    "@docs/ui": "workspace:*",
     "next": "15.0.3",
     "react": "19.0.0-rc-66855b96-20241106",
     "react-dom": "19.0.0-rc-66855b96-20241106"
   },
   "devDependencies": {
+    "@docs/ontology": "workspace:*",
+    "@docs/pipeline": "workspace:*",
     "@tailwindcss/postcss": "4.0.0-beta.3",
     "@types/node": "22.9.0",
     "@types/react": "18.3.12",
