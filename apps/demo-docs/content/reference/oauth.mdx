@@ -1,0 +1,62 @@
+---
+title: Refresh OAuth Token
+summary: Exchange a refresh token for a new access token when the current one is near or past its expiry window.
+semantic:
+  kind: reference
+  stability: stable
+  entity:
+    id: endpoint.oauth.refresh
+    version: "2024-10-01"
+agent:
+  priority: 9
+  canonicalFor:
+    - "how to refresh oauth token"
+    - "oauth token expiry"
+  examples: authoritative
+audience:
+  - developer
+  - integrator
+---
+
+# POST /oauth/token (refresh)
+
+Refresh an expired or near-expired OAuth access token without prompting the user again.
+
+## Request
+
+```http
+POST /oauth/token HTTP/1.1
+Host: api.acme.example
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=refresh_token
+&refresh_token=<your-refresh-token>
+&client_id=<your-client-id>
+&client_secret=<your-client-secret>
+```
+
+## Parameters
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `grant_type` | string | yes | Must be `refresh_token`. |
+| `refresh_token` | string | yes | The refresh token issued alongside the original access token. |
+| `client_id` | string | yes | Your OAuth client identifier. |
+| `client_secret` | string | yes | Your OAuth client secret. |
+
+## Response
+
+```json
+{
+  "access_token": "acme_at_…",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "acme_rt_…"
+}
+```
+
+Access tokens are valid for one hour. Always store the most recent `refresh_token` in the response — older refresh tokens are revoked on use.
+
+## Errors
+
+`400 invalid_grant` — the refresh token is unknown, expired, or has already been used.

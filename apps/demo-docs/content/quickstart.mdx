@@ -1,0 +1,38 @@
+---
+title: Quickstart
+summary: Get up and running with the Acme API in under five minutes using a single token and one HTTP request.
+semantic:
+  kind: guide
+  stability: stable
+agent:
+  priority: 8
+  canonicalFor:
+    - "how to get started with acme"
+    - "acme api quickstart"
+audience:
+  - developer
+  - integrator
+---
+
+# Quickstart
+
+Welcome to Acme. This guide walks you through the smallest possible integration: minting a token, making one authenticated request, and reading the response.
+
+## 1. Create a token
+
+Sign in to the Acme dashboard and visit **Settings → API Tokens**. Click *New Token*, give it a memorable name, and copy the value somewhere safe. Tokens are shown only once.
+
+## 2. Make your first request
+
+Acme follows REST conventions. Every request is authenticated via a bearer token in the `Authorization` header.
+
+```bash
+curl https://api.acme.example/v1/ping \
+  -H "Authorization: Bearer $ACME_TOKEN"
+```
+
+A successful response returns HTTP 200 with a tiny JSON payload describing your account and the current API region.
+
+## 3. Next steps
+
+Once you have a working request, explore the reference docs for endpoints you care about, set up OAuth if you plan to act on behalf of users, and wire up webhooks to receive event notifications. Everything else in Acme builds on the primitives you just used.
