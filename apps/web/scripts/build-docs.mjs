@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { compileDir, emitLlmsTxt, emitLlmsFullTxt } from "@docs/pipeline";
 import { loadOntology, linkOntology, emitDocsGraph } from "@docs/ontology";
+import { marked } from "marked";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, "..");
@@ -29,14 +30,22 @@ async function main() {
   const llms = emitLlmsTxt(docs, SITE);
   const llmsFull = emitLlmsFullTxt(docs, SITE);
 
+  function stripFrontmatter(raw) {
+    return raw.replace(/^---[\s\S]*?---\s*/m, "");
+  }
+
   const bundle = {
     site: SITE,
-    docs: docs.map((d) => ({
-      slug: d.sdg.path.replace(/^\//, ""),
-      frontmatter: d.frontmatter,
-      sdg: d.sdg,
-      raw: d.raw,
-    })),
+    docs: docs.map((d) => {
+      const body = stripFrontmatter(d.raw);
+      return {
+        slug: d.sdg.path.replace(/^\//, ""),
+        frontmatter: d.frontmatter,
+        sdg: d.sdg,
+        raw: d.raw,
+        html: marked.parse(body, { gfm: true, breaks: false }),
+      };
+    }),
   };
 
   await fs.writeFile(path.join(OUT_DIR, "docs.json"), JSON.stringify(bundle));

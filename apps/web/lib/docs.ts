@@ -9,6 +9,7 @@ export interface CachedDoc {
   frontmatter: Frontmatter;
   sdg: SDGNode;
   raw: string;
+  html: string;
 }
 
 interface Bundle {
